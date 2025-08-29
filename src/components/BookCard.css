@@ -1,0 +1,34 @@
+.book-card {
+  background: rgba(148, 163, 184, 0.06);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+}
+
+.book-card:hover { transform: translateY(-6px) scale(1.01); box-shadow: var(--shadow-lg); border-color: color-mix(in oklab, var(--primary-color) 35%, var(--border-color)); }
+
+.book-cover { position: relative; width: 100%; height: 300px; overflow: hidden; background: rgba(148, 163, 184, 0.08); }
+
+.cover-image { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+
+.book-card:hover .cover-image { transform: scale(1.05); filter: saturate(1.05); }
+
+.favorite-button { position: absolute; top: 0.75rem; right: 0.75rem; background: rgba(2, 6, 23, 0.6); border: 1px solid var(--border-color); border-radius: 12px; width: 2.35rem; height: 2.35rem; cursor: pointer; font-size: 1.05rem; display: flex; align-items: center; justify-content: center; transition: var(--transition); backdrop-filter: blur(6px); color: var(--text-primary); }
+
+.favorite-button:hover { transform: scale(1.08); background: rgba(2, 6, 23, 0.75); }
+.favorite-button.favorited { background: color-mix(in oklab, var(--success-color) 25%, rgba(2, 6, 23, 0.8)); color: #ecfdf5; border-color: var(--success-color); }
+
+.book-info { padding: 0.9rem; }
+
+.book-title { font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0 0 0.35rem 0; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.book-author { font-size: 0.875rem; color: var(--text-secondary); margin: 0 0 0.2rem 0; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+
+.book-year { font-size: 0.75rem; color: var(--text-muted); margin: 0; font-weight: 600; }
+
+@media (max-width: 768px) { .book-cover { height: 260px; } .book-info { padding: 0.8rem; } }
+@media (max-width: 480px) { .book-cover { height: 210px; } .book-info { padding: 0.75rem; } }
